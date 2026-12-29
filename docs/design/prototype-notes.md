@@ -15,6 +15,5 @@ decisions move to `design-system.md`. **Don't read the HTML unless working on it
 
 ## Open
 - Tokyo Riso not formally decided; blocks design system.
-- `index.html` says "Finlet" ×2 ("Welcome to Finlet", "Ask Finlet") — old name candidate.
-  Confirm Huat final (ADR 0005), then clean.
+- "Finlet" ×2 in `index.html` replaced with Huat (2026-12-29; name confirmed final).
 - "Tokyo Riso" = risograph-print aesthetic, not the product.

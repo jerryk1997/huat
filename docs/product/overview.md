@@ -1,13 +1,14 @@
 # Product overview
 
-Source of truth for scope. `user-stories.md` = testable form. Updated 2026-11-18.
+Source of truth for scope. `user-stories.md` = testable form. Updated 2026-12-29.
 
 **Pitch:** SG personal finance — spending, budgets, goals, CPF projection, insurance in one
 picture. CPF is first-class: gross salary says little about spendable pay (age bracket,
 OW ceiling, bonus/AW interaction). Generic apps get this wrong.
 
 ## Platform
-iOS → web soon after → Android later (ADR 0002). Expo/RN from day one (ADR 0001).
+v1 = iOS only; web + Android later, no timeline (ADR 0010). Expo/RN from day one (ADR 0001).
+SGD only in v1 (ADR 0010).
 
 ## Transactions & import
 - CSV import from SG banks (DBS, OCBC, UOB, …).
@@ -22,6 +23,8 @@ iOS → web soon after → Android later (ADR 0002). Expo/RN from day one (ADR 0
   - **Ask me** — month-end prompt: roll over / move to goal / reset.
   - **Reset** — back to base each month.
 - Balance = base + accumulated rollover (pot grows if underspent).
+- Overspend carries a negative into next month: next = base − overspend (ADR 0008). Reset
+  budgets: PROPOSED still reset to base.
 - A category can act as a sinking fund (contribute; don't spend until target).
 
 ## Goals
@@ -42,6 +45,8 @@ iOS → web soon after → Android later (ADR 0002). Expo/RN from day one (ADR 0
 
 ## Insurance
 - Free-form: name policy, upload docs (PDF/image).
+- Docs stored in app storage; **file never leaves the phone**. AI gets on-device-extracted
+  text only (ADR 0009).
 - Tracks premiums paid over time.
 - AI parses docs → coverage details + type: ISP (health) · Life (term/whole) · CI · DI ·
   ILP · General (travel/car/home).
@@ -63,6 +68,8 @@ budget prompt.
 ## Data & privacy (ADR 0003)
 - Local-first SQLite; no data leaves phone in v1 (except AI calls).
 - Repository layer so sync can be added later; future backend (self-hosted or managed) TBD.
+- Backup: `.huat` file (ZIP: manifest + data.json + opt-in documents); CSV export for
+  spreadsheets; import = `.huat` restore + bank CSV (ADR 0011).
 
 ## Build approach
 Design first, then Jerry builds with Claude Code.

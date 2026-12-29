@@ -20,11 +20,13 @@ a starting point, not decided.
 - **Money:** integer cents, never floats. State once, enforce everywhere.
 - **Budget periods:** row per month vs one row + running balance? Drives rollover + "ask me";
   hardest to change later.
-- **Overspend:** carry negative or nothing? (only underspend specified)
+- **Overspend:** carries negative (ADR 0008) — balances can be < 0.
 - **Pots:** budgets + goals one table w/ discriminator, or two? Differ on month-end.
 - **CPF projection:** stored rows vs derived on read? Derived more honest; stored faster and
   survives rate changes — history must stay accurate.
 - **Rate tables as data:** versioned w/ effective dates, not code constants, or history goes
   silently wrong (`../reference/cpf-rules.md`).
 - **Categorisation provenance:** AI vs user-set, so re-running AI doesn't clobber corrections.
-- **Documents:** filesystem + DB pointer vs in DB? Affects export + AI-parsing privacy question.
+- **Documents:** filesystem (app-private) + DB pointer (ADR 0009). Exported opt-in (0011).
+- **Currency:** SGD only (ADR 0010); keep money one type so adding currency is local.
+- **Export schema:** `data.json` is a versioned public contract (ADR 0011); UUIDs on all rows.

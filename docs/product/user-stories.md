@@ -40,7 +40,7 @@
 | ID | Story | AC |
 |---|---|---|
 | BUD-01 | Create category budget w/ monthly base → a limit | Requires category, base, month-end behaviour. Appears in list immediately. |
-| BUD-02 | Auto-rollover unused → underspend rewarded | Month end: remainder added to next month. Running balance on card. |
+| BUD-02 | Auto-rollover unused → underspend rewarded | Month end: remainder added to next month. Running balance on card. Overspend carries negative (ADR 0008). |
 | BUD-03 | Month-end prompt → decide in context | 1st of month, per "Ask me" budget: roll over / move to goal / reset. |
 | BUD-04 | Reset monthly → fixed limit | Resets to base on the 1st. No carryover. |
 | BUD-05 | Progress bar spent vs remaining → self-regulate | Amber at 80%, red at 100%. Exact spent / total available below bar. |
@@ -74,7 +74,7 @@
 | ID | Story | AC |
 |---|---|---|
 | INS-01 | Add policy: name + document → start tracking | Free-form name. PDF/image upload. Appears in list immediately. |
-| INS-02 | AI extracts type, coverage, premium → less manual entry | Classifies: Health (ISP), Life, CI, DI, ILP, General. User confirms extracted fields before save. |
+| INS-02 | AI extracts type, coverage, premium → less manual entry | Text extracted on device; file never sent (ADR 0009). Classifies: Health (ISP), Life, CI, DI, ILP, General. User confirms extracted fields before save. |
 | INS-03 | Track premiums paid → running cost | Each payment logged w/ date + amount. Detail: total paid + history. |
 | INS-04 | Plain-language coverage summary → understand what I pay for | AI-generated per policy from the document. |
 | INS-05 | Unified coverage view → protection at a glance | Home: summary card per type (health, life, CI, DI). Gaps where no policy. |
@@ -107,7 +107,8 @@
 | ID | Story | AC |
 |---|---|---|
 | SET-01 | Update salary/DOB anytime → CPF stays accurate | Effective from current month. History not retroactively altered. |
-| SET-02 | Export all data CSV/JSON → backup, portability | Transactions, budgets, goals, CPF inputs, insurance. Single file. |
+| SET-02 | Export all data → backup, portability | `.huat` file (ADR 0011): all entities; documents opt-in. Plus transactions CSV. |
+| SET-06 | Restore from `.huat` backup → move phones / recover | Replaces all data after confirm. Older `format_version` migrated. |
 | SET-03 | Manage categories (add/rename/merge/delete) | Manager screen. Merge moves txns. Delete prompts reassign. |
 | SET-04 | Biometric lock (Face ID/Touch ID) | On app open. Optional toggle. Falls back to device PIN. |
 | SET-05 | Cloud-ready data → future sync across devices | Repository pattern over local storage; sync = swap storage adapter. |

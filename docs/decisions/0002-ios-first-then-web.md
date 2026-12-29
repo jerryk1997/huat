@@ -1,6 +1,6 @@
 # 0002 — iOS first, then web, Android last
 
-**Status:** Accepted
+**Status:** Accepted · web timing superseded by 0010
 **Date:** 2026-11-18 (decided earlier; recorded on this date)
 
 ## Context

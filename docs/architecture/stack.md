@@ -6,13 +6,14 @@ Decided at platform/data level; nothing scaffolded. Read the ADR before proposin
 |---|---|---|
 | Framework | Expo / React Native | 0001 |
 | Language | TypeScript | — |
-| Platform order | iOS → web → Android | 0002 |
+| Platform | v1 iOS only; web/Android later, no timeline | 0002, 0010 |
 | Local DB | SQLite on device | 0003 |
 | Data access | Repository layer over SQLite | 0003 |
 | Secrets | iOS Keychain / platform secure storage | 0003 |
 | AI | User's own OpenAI/Anthropic/Google key | 0004 |
 | Auth | Google SSO + Sign in with Apple | — |
 | Backend | None in v1 | 0003 |
+| Backup format | `.huat` ZIP (JSON + docs) + CSV | 0011 |
 
 ## The one rule
 **Feature code never touches SQLite directly** — only via the repository layer. Keeps
@@ -23,6 +24,5 @@ Decided at platform/data level; nothing scaffolded. Read the ADR before proposin
   financial history can't be dropped/recreated.
 - State: React Query over repository layer — obvious, unexamined.
 - Charts: must work on RN + web; narrows options.
-- Export/import: needed early (no backup, 0003). Likely CSV + full JSON dump.
 - Auth w/o backend gives identity, not sync. Does v1 need sign-in beyond App Store
   expectations?
