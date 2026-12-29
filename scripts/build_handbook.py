@@ -345,6 +345,7 @@ def build():
     nav_html = "".join(nav)
     today = datetime.date.today().isoformat()
     content = """<title>Huat Handbook</title>
+<meta name="claude:search" content="Project handbook for Huat, a Singapore personal-finance app in design. Covers status, product scope, user stories, CPF reference figures, design and architecture notes, decision records and session journal. A long single page with a side index of contents, in light and dark.">
 <meta name="claude:viewport-fit-sides" content="cover">
 %s
 <style>%s</style>
