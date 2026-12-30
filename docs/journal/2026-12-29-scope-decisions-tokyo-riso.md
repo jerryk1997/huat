@@ -26,6 +26,10 @@ yellow `#ffd84d`, teal `#4dd9c8`, lilac `#b8a4ff`; 1.5px ink borders; hard offse
 4. Small grey meta text (`#a89b85` on dark) likely fails contrast.
 5. Only 3 of ~8 screen types exist; CPF screen (the differentiator) is unexplored in this style.
 
+## Outcome
+Jerry re-viewed the renders: Riso feels "a bit tacky" → **rejected**. Next: compare Olive &
+Bone and Tide (round 2) or start a new direction.
+
 ## Decided
 0008–0011 above.
 
@@ -33,4 +37,4 @@ yellow `#ffd84d`, teal `#4dd9c8`, lilac `#b8a4ff`; 1.5px ink borders; hard offse
 In STATUS.
 
 ## Next
-Jerry's verdict on Tokyo Riso + review points → then extract design system.
+Choose a new direction → then extract design system.

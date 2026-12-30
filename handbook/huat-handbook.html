@@ -102,13 +102,13 @@ details.mnav { display: none; }
   <h1>Huat <span>handbook</span></h1>
   <p>Personal finance for Singapore: spending, budgets, savings goals, CPF projection and insurance in one picture.
   Everything decided, proposed and still open about the product.</p>
-  <div class="meta"><span>Generated 2026-12-29</span><span>Source: docs/ · STATUS.md · START_HERE.md</span><span>Do not edit; run scripts/build_handbook.py</span></div>
+  <div class="meta"><span>Generated 2026-12-30</span><span>Source: docs/ · STATUS.md · START_HERE.md</span><span>Do not edit; run scripts/build_handbook.py</span></div>
 </header>
 <section class="doc" id="doc-status"><div class="eyebrow">Now</div><h2 class="title">Status</h2><div class="src">STATUS.md</div><ul class="mini-toc"><li><a href="#doc-status--next-actions">Next actions</a></li><li><a href="#doc-status--open-questions">Open questions</a></li><li><a href="#doc-status--out-of-scope">Out of scope</a></li></ul><p><strong>Updated:</strong> 2026-12-29 · <strong>Phase:</strong> design &amp; requirements. No app code.</p>
-<div class="table"><table><thead><tr><th>Area</th><th>State</th></tr></thead><tbody><tr><td>Product scope</td><td>Defined; stable enough to build against</td></tr><tr><td>User stories</td><td>10 epics w/ AC; not estimated or sequenced</td></tr><tr><td>Visual design</td><td>Tokyo Riso under review with Jerry (2026-12-29)</td></tr><tr><td>Design system</td><td><strong>Not written</strong> — only inline CSS in prototypes</td></tr><tr><td>Architecture</td><td>Stack, data strategy, backup format decided; no data model</td></tr><tr><td>CPF rules</td><td>Captured, <strong>unverified</strong>; 2 tables incomplete</td></tr><tr><td>Docs</td><td>Terse working docs + generated handbook (ADR 0007)</td></tr><tr><td>App code</td><td>None</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Area</th><th>State</th></tr></thead><tbody><tr><td>Product scope</td><td>Defined; stable enough to build against</td></tr><tr><td>User stories</td><td>10 epics w/ AC; not estimated or sequenced</td></tr><tr><td>Visual design</td><td><strong>Tokyo Riso rejected</strong> (2026-12-29, "a bit tacky"); choosing a new direction</td></tr><tr><td>Design system</td><td><strong>Not written</strong> — only inline CSS in prototypes</td></tr><tr><td>Architecture</td><td>Stack, data strategy, backup format decided; no data model</td></tr><tr><td>CPF rules</td><td>Captured, <strong>unverified</strong>; 2 tables incomplete</td></tr><tr><td>Docs</td><td>Terse working docs + generated handbook (ADR 0007)</td></tr><tr><td>App code</td><td>None</td></tr></tbody></table></div>
 <h3 id="doc-status--next-actions">Next actions</h3>
 <ol>
-<li>Confirm/reject Tokyo Riso. Blocks all downstream design.
+<li>Pick a new visual direction (Riso rejected). Blocks all downstream design.
 </li>
 <li>Write <code>docs/design/design-system.md</code> from prototypes (tokens, type, spacing, components).
 </li>
@@ -120,7 +120,7 @@ details.mnav { display: none; }
 </ol>
 <h3 id="doc-status--open-questions">Open questions</h3>
 <ul>
-<li>Tokyo Riso: confirm, and settle the review points in the 2026-12-29 journal.
+<li>Visual direction: Olive &amp; Bone, Tide, or new? What made Riso feel tacky?
 </li>
 <li>Overspend on <strong>Reset</strong> budgets: still reset to base? (<span class="chip warn">PROPOSED</span> yes; ADR 0008)
 </li>
@@ -302,10 +302,10 @@ details.mnav { display: none; }
 <h3 id="doc-design-design-system--source-material">Source material</h3>
 <p><code>prototypes/menu-final.html</code> (nav), <code>prototypes/tokyo-riso.html</code> (visual direction); cross-check screen coverage vs <code>prototypes/index.html</code>.</p></section>
 <section class="doc" id="doc-design-prototype-notes"><div class="eyebrow">Design</div><h2 class="title">Prototype notes</h2><div class="src">docs/design/prototype-notes.md</div><p>Standalone HTML in <code>prototypes/</code>, no build (<code>open docs/design/prototypes/index.html</code>). Throwaway explorations, not a component library; never port. Once direction is settled, decisions move to <code>design-system.md</code>. <strong>Don't read the HTML unless working on it</strong> (huge).</p>
-<div class="table"><table><thead><tr><th>File</th><th>Explores</th><th>Verdict</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>Main board: onboarding, CPF start, category setup, budgets, goals, alerts</td><td>Most complete flow coverage; <strong>predates Tokyo Riso</strong> — styling not decided</td></tr><tr><td><code>variations.html</code></td><td>R1: Sunset Editorial, Midnight Mercury, Citrus Pop, Aurora Glass</td><td>All set aside after R2</td></tr><tr><td><code>variations-2.html</code></td><td>R2: Olive &amp; Bone, Tokyo Riso, Tide</td><td>Tokyo Riso leads — unconfirmed</td></tr><tr><td><code>tokyo-riso.html</code></td><td>Tokyo Riso pushed: "tighter, denser, more grown-up"</td><td>Front-runner; needs sign-off</td></tr><tr><td><code>menu.html</code> → <code>menu-final.html</code></td><td>Nav/menu bar</td><td>Follow <code>menu-final</code></td></tr><tr><td><code>icons.html</code></td><td>Icon system</td><td>Direction set; inventory not final</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>File</th><th>Explores</th><th>Verdict</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>Main board: onboarding, CPF start, category setup, budgets, goals, alerts</td><td>Most complete flow coverage; <strong>predates Tokyo Riso</strong> — styling not decided</td></tr><tr><td><code>variations.html</code></td><td>R1: Sunset Editorial, Midnight Mercury, Citrus Pop, Aurora Glass</td><td>All set aside after R2</td></tr><tr><td><code>variations-2.html</code></td><td>R2: Olive &amp; Bone, Tokyo Riso, Tide</td><td>Riso rejected; Olive &amp; Bone, Tide remain</td></tr><tr><td><code>tokyo-riso.html</code></td><td>Tokyo Riso pushed: "tighter, denser, more grown-up"</td><td><strong>Rejected</strong> 2026-12-29 ("a bit tacky")</td></tr><tr><td><code>menu.html</code> → <code>menu-final.html</code></td><td>Nav/menu bar</td><td>Follow <code>menu-final</code></td></tr><tr><td><code>icons.html</code></td><td>Icon system</td><td>Direction set; inventory not final</td></tr></tbody></table></div>
 <h3 id="doc-design-prototype-notes--open">Open</h3>
 <ul>
-<li>Tokyo Riso not formally decided; blocks design system.
+<li>No direction chosen; blocks design system.
 </li>
 <li>"Finlet" ×2 in <code>index.html</code> replaced with Huat (2026-12-29; name confirmed final).
 </li>
@@ -627,7 +627,7 @@ documents/      insurance files, named by document UUID (opt-in, see below)</cod
 </li>
 <li>CSV only: loses structure (budgets, rollover, CPF events, links).</li>
 </ul></section>
-<section class="doc" id="doc-journal-2026-12-29-scope-decisions-tokyo-riso"><div class="eyebrow">Journal</div><h2 class="title">2026-12-29 — Scope decisions; Tokyo Riso review starts</h2><div class="src">docs/journal/2026-12-29-scope-decisions-tokyo-riso.md</div><ul class="mini-toc"><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--worked-on">Worked on</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--tokyo-riso-v3-what-s-there">Tokyo Riso v3 — what's there</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--review-points-for-jerry">Review points (for Jerry)</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--decided">Decided</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--open">Open</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--next">Next</a></li></ul><h3 id="doc-journal-2026-12-29-scope-decisions-tokyo-riso--worked-on">Worked on</h3>
+<section class="doc" id="doc-journal-2026-12-29-scope-decisions-tokyo-riso"><div class="eyebrow">Journal</div><h2 class="title">2026-12-29 — Scope decisions; Tokyo Riso review starts</h2><div class="src">docs/journal/2026-12-29-scope-decisions-tokyo-riso.md</div><ul class="mini-toc"><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--worked-on">Worked on</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--tokyo-riso-v3-what-s-there">Tokyo Riso v3 — what's there</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--review-points-for-jerry">Review points (for Jerry)</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--outcome">Outcome</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--decided">Decided</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--open">Open</a></li><li><a href="#doc-journal-2026-12-29-scope-decisions-tokyo-riso--next">Next</a></li></ul><h3 id="doc-journal-2026-12-29-scope-decisions-tokyo-riso--worked-on">Worked on</h3>
 <ul>
 <li>Jerry answered the open questions:
 <ul>
@@ -660,12 +660,14 @@ documents/      insurance files, named by document UUID (opt-in, see below)</cod
 </li>
 <li>Only 3 of ~8 screen types exist; CPF screen (the differentiator) is unexplored in this style.</li>
 </ol>
+<h3 id="doc-journal-2026-12-29-scope-decisions-tokyo-riso--outcome">Outcome</h3>
+<p>Jerry re-viewed the renders: Riso feels "a bit tacky" → <strong>rejected</strong>. Next: compare Olive &amp; Bone and Tide (round 2) or start a new direction.</p>
 <h3 id="doc-journal-2026-12-29-scope-decisions-tokyo-riso--decided">Decided</h3>
 <p>0008–0011 above.</p>
 <h3 id="doc-journal-2026-12-29-scope-decisions-tokyo-riso--open">Open</h3>
 <p>In STATUS.</p>
 <h3 id="doc-journal-2026-12-29-scope-decisions-tokyo-riso--next">Next</h3>
-<p>Jerry's verdict on Tokyo Riso + review points → then extract design system.</p></section>
+<p>Choose a new direction → then extract design system.</p></section>
 <section class="doc" id="doc-journal-2026-11-18-terse-docs-and-handbook"><div class="eyebrow">Journal</div><h2 class="title">2026-11-18 — Terse working docs + generated handbook</h2><div class="src">docs/journal/2026-11-18-terse-docs-and-handbook.md</div><ul class="mini-toc"><li><a href="#doc-journal-2026-11-18-terse-docs-and-handbook--worked-on">Worked on</a></li><li><a href="#doc-journal-2026-11-18-terse-docs-and-handbook--decided">Decided</a></li><li><a href="#doc-journal-2026-11-18-terse-docs-and-handbook--open">Open</a></li><li><a href="#doc-journal-2026-11-18-terse-docs-and-handbook--next">Next</a></li></ul><h3 id="doc-journal-2026-11-18-terse-docs-and-handbook--worked-on">Worked on</h3>
 <ul>
 <li>Jerry: full docs should be pretty; working context as short as possible; AI never uses the pretty version for lookup.
